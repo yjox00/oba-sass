@@ -1,0 +1,112 @@
+@reference "../../../../../app/globals.css";
+
+.root {
+  margin: 0 auto 96px;
+  width: 100%;
+  max-width: 1200px;
+  padding: 14px 24px 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: radial-gradient(
+    circle,
+    rgba(0, 0, 0, 0.4) 0%,
+    rgba(102, 0, 153, 0.05) 19%,
+    rgba(0, 0, 0, 1) 50%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 32px;
+}
+
+@media (min-width: 810px) {
+  .root {
+    padding: 40px 60px 90px;
+    background: radial-gradient(
+      circle,
+      rgba(0, 0, 0, 0.6) 0%,
+      rgba(102, 0, 153, 0.25) 19%,
+      rgba(0, 0, 0, 1) 50%
+    );
+  }
+}
+
+.title {
+  margin-bottom: 10px;
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: #fff;
+  text-align: center;
+}
+
+@media (min-width: 810px) {
+  .title {
+    margin-bottom: 30px;
+    font-size: 56px;
+    line-height: 65px;
+  }
+}
+
+.description {
+  margin: 0 auto 14px;
+  max-width: 433px;
+  font-size: 18px;
+  line-height: 31px;
+  font-weight: 400;
+  letter-spacing: -0.0001em;
+  text-align: center;
+  color: #fff;
+}
+
+@media (min-width: 810px) {
+  .description {
+    margin-bottom: 10px;
+    font-size: 20px;
+  }
+}
+
+.subtitle {
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 20px;
+}
+
+.toggleWrapper {
+  margin-bottom: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 810px) {
+  .toggleWrapper {
+    margin-bottom: 52px;
+  }
+}
+
+.optionsList {
+  margin: 0 auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: stretch;
+  gap: 18px;
+}
+
+@media (min-width: 640px) {
+  .optionsList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .optionsList {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+.optionsListItem {
+  width: 100%;
+  height: 100%;
+}

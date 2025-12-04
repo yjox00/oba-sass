@@ -1,0 +1,51 @@
+@reference "../globals.css";
+
+.root {
+  min-height: calc(100vh - 68px);
+  background: #050208;
+  padding: 80px 24px 120px;
+}
+
+.card {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px;
+  border-radius: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(8, 5, 17, 0.95);
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.badge {
+  align-self: flex-start;
+  padding: 4px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  letter-spacing: 0.2em;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.title {
+  font-size: 38px;
+  line-height: 44px;
+}
+
+.body {
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 26px;
+}
+
+.list {
+  margin-top: 10px;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: rgba(255, 255, 255, 0.78);
+}

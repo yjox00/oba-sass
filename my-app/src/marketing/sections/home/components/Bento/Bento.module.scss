@@ -1,0 +1,133 @@
+@reference "../../../../../app/globals.css";
+
+.root {
+  margin-inline: auto;
+  padding: 80px 15px;
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 30px;
+}
+
+@media (min-width: 810px) {
+  .root {
+    padding-left: 33px;
+    padding-right: 33px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .root {
+    padding-left: 50px;
+    padding-right: 50px;
+  }
+}
+
+.title {
+  max-width: 555px;
+  font-weight: 500;
+  font-size: 26px;
+  line-height: 38px;
+  letter-spacing: -0.0004em;
+  text-align: center;
+  color: #fff;
+}
+
+@media (min-width: 810px) {
+  .title {
+    font-size: 32px;
+    line-height: 42px;
+  }
+}
+
+.list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (min-width: 810px) {
+  .list:first-of-type {
+    display: grid;
+    grid-template-columns: 35% 65%;
+  }
+
+  .list:last-of-type {
+    display: grid;
+    grid-template-columns: 65% 35%;
+  }
+}
+
+.itemWrapper {
+  height: 400px;
+  width: 100%;
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.itemWrapper.threeD {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.itemWrapper.dashboard {
+  background: linear-gradient(180deg, #000000 0%, #371866 100%);
+}
+
+.itemInfo {
+  position: absolute;
+  top: 270px;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+@media (min-width: 1200px) {
+  .itemInfo {
+    gap: 10px;
+  }
+}
+
+.itemInfoTitle {
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 31px;
+  letter-spacing: -0.0001em;
+  color: #fff;
+}
+
+.itemInfoDescription {
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 26px;
+  letter-spacing: -0.0001em;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.itemWrapper.threeD .itemIllustration {
+  position: absolute;
+  bottom: 152px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: auto;
+  max-width: 76%;
+  max-height: 100%;
+}
+
+.itemWrapper.dashboard .itemIllustration {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: left top;
+  border-radius: 10px;
+}

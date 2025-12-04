@@ -1,0 +1,16 @@
+@reference "../../app/globals.css";
+
+.root {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 100vh;
+  background-color: #020103;
+  color: #fff;
+  grid-template-rows: auto minmax(calc(100vh - 68px), 1fr) auto;
+}
+
+.header,
+.content,
+.footer {
+  width: 100%;
+}

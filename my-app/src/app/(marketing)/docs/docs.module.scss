@@ -1,0 +1,100 @@
+@reference "../../globals.css";
+
+.root {
+  min-height: calc(100vh - 68px);
+  background: #04030a;
+  padding: 80px 24px 100px;
+}
+
+.hero {
+  max-width: 880px;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+
+.title {
+  font-size: 38px;
+  color: #fff;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 26px;
+}
+
+.layout {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 32px;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sidebar {
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(7, 5, 14, 0.92);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sidebarLink {
+  color: rgba(255, 255, 255, 0.75);
+  font-weight: 500;
+  transition: color 150ms ease;
+}
+
+.sidebarLink:hover {
+  color: rgba(255, 255, 255, 1);
+}
+
+.content {
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(7, 5, 14, 0.92);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  color: #fff;
+}
+
+.topicSection {
+  scroll-margin-top: 90px;
+}
+
+.topicHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.topicTitle {
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.topicDescription {
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 26px;
+}
+
+.sectionTitle {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.sectionBody {
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 26px;
+}

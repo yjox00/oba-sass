@@ -1,0 +1,1 @@
+import { generateInvoicePdfBuffer } from './src/lib/pdf/invoicePdf';(async () => { const buf = await generateInvoicePdfBuffer({_id:'1234567890abcdef12345678' as any, amount:1299, currency:'USD', customer_name:'Test', customer_email:'test@example.com', plan_name:'Plan', plan_slug:'plan', connections:1, status:'paid'}); console.log('len', buf.length); })();

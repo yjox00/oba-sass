@@ -1,0 +1,119 @@
+@reference "../../../../app/globals.css";
+
+.root {
+  margin-top: auto;
+  width: 100%;
+  padding: 48px 24px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(2, 1, 3, 0.95);
+}
+
+@media screen and (min-width: 810px) {
+  .root {
+    padding: 56px 40px 48px;
+    gap: 32px;
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brandMark {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+.brandMarkImage {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.brandName {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.brandTagline {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.quickLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.quickLink {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+  transition: color 200ms ease-in-out;
+}
+
+.quickLink:hover {
+  color: #fff;
+}
+
+.socialLinksList {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.socialLinksListItem {
+  color: rgba(255, 255, 255, 0.4);
+  transition: color 200ms ease-in-out, transform 200ms ease-in-out;
+}
+
+.socialLinksListItem:hover {
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.socialLinksListItemIcon {
+  height: 24px;
+  width: auto;
+}
+
+.contactInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.65);
+  text-align: center;
+}
+
+.contactLink {
+  color: #8c45ff;
+  font-weight: 500;
+}
+
+.copy {
+  margin-top: 4px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+  text-align: center;
+}

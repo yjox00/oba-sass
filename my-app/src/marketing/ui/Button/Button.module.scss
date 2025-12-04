@@ -1,0 +1,153 @@
+@reference "../../../app/globals.css";
+
+.root {
+  --btn-shadow-inner: inset 0 0 6px 3px rgba(255, 255, 255, 0.25);
+  --btn-shadow-inner-outer: inset 0 0 6px 3px rgba(255, 255, 255, 0.25),
+    0 10px 15px -3px #56299d, 0 4px 6px -4px #56299d;
+  position: relative;
+  height: fit-content;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  transition: all 200ms ease-in-out;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  background: transparent;
+}
+
+.root:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px hsl(var(--accent)), 0 0 0 4px rgba(255, 255, 255, 0.15);
+}
+
+.root:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.root:not(:disabled):hover {
+  opacity: 0.95;
+}
+
+.root:not(:disabled):not(.fullWidth):hover {
+  transform: scale(1.05);
+}
+
+.root.dark {
+  background-color: rgba(61, 61, 61, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: var(--btn-shadow-inner);
+  backdrop-filter: blur(16px);
+  color: #fff;
+}
+
+.root.dark:not(:disabled):hover {
+  box-shadow: var(--btn-shadow-inner-outer);
+}
+
+.root.purple {
+  background-color: rgba(140, 69, 255, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: var(--btn-shadow-inner);
+  backdrop-filter: blur(16px);
+  color: #fff;
+}
+
+.root.purple:not(:disabled):hover {
+  box-shadow: var(--btn-shadow-inner-outer);
+}
+
+.root.white {
+  background-color: #fff;
+  color: #000;
+}
+
+.root.white:not(:disabled):hover {
+  box-shadow: 0 10px 15px -3px #56299d, 0 4px 6px -4px #56299d;
+}
+
+.root.small {
+  border-radius: 0.5rem;
+  padding: 1px 16px;
+}
+
+.root.small .content {
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 26px;
+}
+
+.root.medium {
+  border-radius: 10px;
+  padding: 5px 16px;
+}
+
+.root.medium .content {
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 26px;
+}
+
+.root.large {
+  border-radius: 0.5rem;
+  padding: 4px 16px;
+}
+
+.root.large .content {
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 31px;
+}
+
+.root.fullWidth {
+  width: 100%;
+}
+
+.root.outerBorder,
+.root.outerBorderBold {
+  margin: 0.625rem;
+}
+
+.root.outerBorder::before,
+.root.outerBorderBold::before {
+  content: "";
+  position: absolute;
+  inset: -0.625rem;
+  border: 1px solid rgba(255, 255, 255, 1);
+  border-radius: 0.75rem;
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.root.outerBorderBold::before {
+  opacity: 0.15;
+}
+
+.root.outerBorder.small,
+.root.outerBorderBold.small {
+  margin: 6px;
+}
+
+.root.outerBorder.small::before,
+.root.outerBorderBold.small::before {
+  inset: -7px;
+}
+
+.root.outerBorder.medium::before,
+.root.outerBorder.large::before,
+.root.outerBorderBold.medium::before,
+.root.outerBorderBold.large::before {
+  inset: -0.625rem;
+}
+
+.root.loading {
+  cursor: not-allowed;
+}
+
+.content {
+  font-family: var(--font-inter, "Inter", system-ui, sans-serif);
+  letter-spacing: -0.25px;
+}

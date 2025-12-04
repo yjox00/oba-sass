@@ -1,0 +1,96 @@
+@reference "../../../../../app/globals.css";
+
+.root {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: linear-gradient(107.08deg, #190d2e 0.54%, #020103 99.46%);
+}
+
+.wrapper {
+  margin: 0 auto;
+  max-width: 1200px;
+  padding: 76px 16px 76px 50px;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+@media (min-width: 810px) {
+  .wrapper {
+    padding: 76px 50px;
+  }
+}
+
+.title {
+  max-width: 354px;
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: #fff;
+}
+
+@media (min-width: 810px) {
+  .title {
+    font-size: 56px;
+    line-height: 65px;
+  }
+}
+
+.list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  column-gap: 60px;
+}
+
+.listItem {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (min-width: 810px) {
+  .list {
+    flex-wrap: wrap;
+    max-height: 630px;
+  }
+
+  .listItem {
+    width: calc(50% - 30px);
+  }
+}
+
+@media (min-width: 1200px) {
+  .list {
+    max-height: 370px;
+  }
+
+  .listItem {
+    width: calc(33.33% - 30px);
+  }
+}
+
+.listItemTitle {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 16px;
+  line-height: 31px;
+  font-weight: 500;
+  letter-spacing: -0.0001em;
+  color: #fff;
+}
+
+.listItemIcon {
+  width: 16px;
+  height: 16px;
+}
+
+.listItemDescription {
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 400;
+  letter-spacing: -0.0001em;
+  color: rgba(255, 255, 255, 0.7);
+}

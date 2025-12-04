@@ -1,0 +1,71 @@
+export async function getAdminCustomersTable(limit = 40) {
+  await connectDB();
+
+  const weekStart = new Date();
+  weekStart.setDate(weekStart.getDate() - 7);
+
+  const [totalCustomers, activeCustomers, newThisWeek, rows, activeTrialDocs] = await Promise.all([
+    Customer.countDocuments(),
+    Customer.countDocuments({ subscriptions: { $exists: true, $ne: [] } }),
+    Customer.countDocuments({ createdAt: { $gte: weekStart } }),
+    Customer.find()
+      .sort({ createdAt: -1 })
+      .limit(limit)
+      .populate({ path: "store_id", select: "store_name domain store_id" })
+      .populate({
+        path: "subscriptions",
+        select: "status plan_name expires_at package_name",
+        options: { sort: { createdAt: -1 } },
+      })
+      .lean(),
+    Trial.find({ status: "active", contact: { $nin: ["", null] } }).select("contact").lean(),
+  ]);
+
+  const activeTrialEmails = new Set(
+    activeTrialDocs
+      .map((trial: any) => trial.contact?.toLowerCase().trim())
+      .filter((contact?: string) => Boolean(contact)),
+  );
+
+  const customers = rows.map((customer: any) => {
+    const storeDoc = customer.store_id;
+    const store =
+      storeDoc && typeof storeDoc === "object"
+        ? {
+            id: storeDoc._id ? storeDoc._id.toString() : storeDoc.store_id || "",
+            name: storeDoc.store_name || "WordPress Store",
+            domain: storeDoc.domain || "",
+          }
+        : null;
+    const subscriptions = Array.isArray(customer.subscriptions) ? customer.subscriptions : [];
+    const activeSubscription = subscriptions.find((sub: any) => sub.status === "active") || null;
+
+    const email = customer.email?.toLowerCase?.() || "";
+    return {
+      id: customer._id.toString(),
+      name: customer.name,
+      email: customer.email,
+      createdAt: customer.createdAt,
+      store,
+      subscriptionCount: subscriptions.length,
+      activeSubscription: activeSubscription
+        ? {
+            plan: activeSubscription.plan_name || "IP-TV Plan",
+            status: activeSubscription.status,
+            expiresAt: activeSubscription.expires_at,
+            package: activeSubscription.package_name,
+          }
+        : null,
+      activeTrial: email ? activeTrialEmails.has(email) : false,
+    };
+  });
+
+  return {
+    stats: {
+      totalCustomers,
+      activeCustomers,
+      newThisWeek,
+    },
+    customers,
+  };
+}

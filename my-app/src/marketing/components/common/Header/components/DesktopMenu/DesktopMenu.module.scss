@@ -1,0 +1,45 @@
+@reference "../../../../../../app/globals.css";
+
+.root {
+  padding: 7px 40px;
+  display: none;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 60px;
+}
+
+@media screen and (min-width: 810px) {
+  .root {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+.menu {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 30px;
+}
+
+.menuItem {
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 26px;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  transition: color 200ms ease-in-out, box-shadow 200ms ease-in-out;
+}
+
+.menuItem:hover {
+  color: rgba(255, 255, 255, 1);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.menuItem.active {
+  font-weight: 500;
+  color: rgba(255, 255, 255, 1);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}

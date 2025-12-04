@@ -1,0 +1,211 @@
+@reference "../../../../../app/globals.css";
+
+.root {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 90px 15px 80px;
+  margin-bottom: 72px;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #000;
+  background-image: url("./images/heroshot-bg-image_mobile.png");
+  background-position: bottom;
+  background-repeat: no-repeat;
+  background-size: contain;
+  gap: 0;
+}
+
+.root::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    rgba(2, 1, 3, 1) 0%,
+    rgba(2, 1, 3, 0.92) 12%,
+    rgba(2, 1, 3, 0.5) 28%,
+    rgba(2, 1, 3, 0) 45%,
+    rgba(2, 1, 3, 0) 70%,
+    rgba(2, 1, 3, 0.65) 88%,
+    rgba(2, 1, 3, 1) 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.root > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (min-width: 810px) {
+  .root {
+    padding-left: 65px;
+    padding-right: 65px;
+    background-image: url("./images/heroshot-bg-image_tablet.png");
+    background-size: cover;
+    background-position: top;
+  }
+}
+
+@media (min-width: 1200px) {
+  .root {
+    padding-left: 40px;
+    padding-right: 40px;
+    background-image: url("./images/heroshot-bg-image_desktop.png");
+  }
+}
+
+.badge {
+  margin: 0 auto 8px;
+  padding: 7px 14px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: #000;
+}
+
+.badgeType {
+  width: 34px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #9855ff;
+  border-radius: 40px;
+  font-weight: 700;
+  font-size: 10px;
+  line-height: 18px;
+  color: #000;
+}
+
+.badgeLabel {
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 31px;
+  color: #9855ff;
+}
+
+.infoWrapper {
+  margin: 0 auto 54px;
+  width: 100%;
+  max-width: 586px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+@media (min-width: 810px) {
+  .infoWrapper {
+    margin-bottom: 36px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .infoWrapper {
+    margin-bottom: 32px;
+  }
+}
+
+.infoTitle {
+  padding-bottom: 2px;
+  font-weight: 500;
+  font-size: 36px;
+  line-height: 44px;
+  letter-spacing: -0.0506em;
+  text-align: center;
+  color: transparent;
+  background: linear-gradient(to bottom, #fff, #d9b5ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+@media (min-width: 810px) {
+  .infoTitle {
+    padding-bottom: 6px;
+    font-size: 60px;
+    line-height: 66px;
+  }
+}
+
+.infoDescription {
+  max-width: 544px;
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: -0.0001em;
+  text-align: center;
+  color: #fff;
+}
+
+@media (min-width: 810px) {
+  .infoDescription {
+    font-size: 20px;
+    line-height: 31px;
+  }
+}
+
+.illustrationWrapper {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 1200px;
+  padding: 2.5px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #0b0614
+    linear-gradient(270deg, #0d0718 0%, rgba(15, 8, 27, 0) 47.85%, #0b0614 100%);
+  filter: drop-shadow(0 -20px 70px rgba(140, 69, 255, 0.25))
+    drop-shadow(0 -19px 70px rgba(140, 69, 255, 0.4));
+}
+
+@media (min-width: 810px) {
+  .illustrationWrapper {
+    filter: drop-shadow(0 -20px 70px rgba(140, 69, 255, 0.125))
+      drop-shadow(0 -19px 70px rgba(140, 69, 255, 0.2));
+  }
+}
+
+.illustrationFilterWrapper {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  filter: drop-shadow(0 -20px 70px rgba(140, 69, 255, 0.125))
+    drop-shadow(0 -19px 70px rgba(140, 69, 255, 0.2));
+}
+
+@media (min-width: 810px) {
+  .illustrationFilterWrapper {
+    filter: drop-shadow(0 -20px 70px rgba(140, 69, 255, 0.25))
+      drop-shadow(0 -19px 70px rgba(140, 69, 255, 0.4));
+  }
+}
+
+.illustrationContainer {
+  min-height: 308px;
+  border-radius: 10px;
+  background: #050208;
+  overflow: hidden;
+}
+
+@media (min-width: 810px) {
+  .illustrationContainer {
+    height: 308px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .illustrationContainer {
+    height: 668px;
+  }
+}
+
+.illustration {
+  width: 100%;
+  height: 100%;
+  mask: linear-gradient(0deg, rgba(0, 0, 0, 0) 3.8%, #050208 86.04%);
+}

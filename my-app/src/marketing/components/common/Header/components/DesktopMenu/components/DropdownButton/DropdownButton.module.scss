@@ -1,0 +1,79 @@
+@reference "../../../../../../../../app/globals.css";
+
+.root {
+  position: relative;
+  display: inline-block;
+  text-align: left;
+}
+
+.button {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px;
+  color: rgba(255, 255, 255, 0.6);
+  transition: color 150ms ease-in-out, box-shadow 150ms ease-in-out;
+}
+
+.button.open {
+  color: rgba(255, 255, 255, 1);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+
+.button.open .buttonIcon {
+  transform: rotate(-180deg);
+}
+
+.buttonIcon {
+  transition: transform 150ms ease-in-out;
+}
+
+.menu {
+  position: absolute;
+  left: 0;
+  margin-top: 12px;
+  padding: 8px;
+  min-width: 100%;
+  background-image: radial-gradient(circle at top, rgba(140, 69, 255, 0.25), transparent);
+  background-color: #000;
+  background-size: cover;
+  background-position: top;
+  background-repeat: no-repeat;
+  border-radius: 8px;
+  box-shadow: 0 20px 45px rgba(98, 42, 154, 0.35);
+  border: 1px solid rgba(140, 69, 255, 0.5);
+  transform-origin: top right;
+  transition: opacity 100ms ease-in, transform 100ms ease-in;
+  transform: scale(0.95);
+  opacity: 0;
+  z-index: -1;
+}
+
+.menu.open {
+  transition: opacity 150ms ease-out, transform 150ms ease-out;
+  transform: scale(1);
+  opacity: 1;
+  z-index: 10;
+}
+
+.menuItem {
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 26px;
+  color: rgba(255, 255, 255, 0.8);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 150ms ease-in-out, box-shadow 150ms ease-in-out;
+}
+
+.menuItem:hover {
+  color: rgba(255, 255, 255, 1);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+.menuItem.active {
+  font-weight: 600;
+  color: #fff;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+}

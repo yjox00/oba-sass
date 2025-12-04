@@ -1,0 +1,68 @@
+@reference "../../../../app/globals.css";
+
+.root {
+  padding: 14px 14px 13px 19px;
+  width: 100vw;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+@media screen and (min-width: 810px) {
+  .root {
+    padding: 12px 17px 13px;
+  }
+}
+
+.wrapper {
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  transition: all 200ms ease-in-out;
+}
+
+@media screen and (min-width: 810px) {
+  .wrapper {
+    gap: 34px;
+    width: fit-content;
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  .wrapper {
+    gap: 74px;
+  }
+}
+
+.logoWrapper {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 0;
+}
+
+.logoWrapper:hover {
+  transform: scale(1.02);
+}
+
+.logoImage {
+  width: 54px;
+  height: auto;
+}
+
+.rightMenuWrapper {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  transition: all 200ms ease-in-out;
+}
+
+@media screen and (min-width: 810px) {
+  .rightMenuWrapper {
+    gap: 10px;
+  }
+}

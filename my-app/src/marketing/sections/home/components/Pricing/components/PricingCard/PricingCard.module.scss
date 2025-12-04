@@ -1,0 +1,76 @@
+@reference "../../../../../../../app/globals.css";
+
+.root {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(6, 5, 12, 0.7);
+  backdrop-filter: blur(12px);
+  min-height: 100%;
+}
+
+.root.active {
+  border-color: transparent;
+  background-image: url("./images/pattern.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  box-shadow: 0 24px 80px rgba(88, 28, 135, 0.45);
+}
+
+.header {
+  padding-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.price {
+  font-size: 34px;
+  line-height: 1.2;
+  font-weight: 600;
+  color: #f5f3ff;
+}
+
+.price small {
+  margin-left: 4px;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.body ul {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.optionsListItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 15px;
+}
+
+.optionsListItemIcon {
+  width: 16px;
+  height: 16px;
+}

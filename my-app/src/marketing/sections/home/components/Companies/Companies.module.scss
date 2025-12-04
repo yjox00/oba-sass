@@ -1,0 +1,56 @@
+@reference "../../../../../app/globals.css";
+
+.root {
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+.title {
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 400;
+  letter-spacing: -0.0001em;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.list {
+  margin: 0 auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (min-width: 810px) {
+  .list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.listItemWrapper {
+  list-style: none;
+  padding: 32px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  box-sizing: border-box;
+  gap: 0;
+}
+
+@media (min-width: 1200px) {
+  .listItemWrapper {
+    padding: 32px 40px;
+  }
+}
+
+.listItem {
+  width: 100%;
+  max-width: 155px;
+  height: auto;
+}

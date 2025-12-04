@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+@plugin "tailwindcss-animate";
+
+@custom-variant dark (&:is([data-theme="dark"] *));
+@custom-variant tablet (media (width >= 810px));
+@custom-variant desktop (media (width >= 1200px));
+
+:root {
+  --surface-1: 0 0% 100%; /* #ffffff */
+  --surface-2: 240 11% 97%; /* #f9f9fb */
+  --surface-3: 240 11% 94%; /* #f1f1f4 */
+  --border-subtle: 210 16% 90%; /* neutral-200 */
+  --text-primary: 226 30% 16%;
+  --text-muted: 224 12% 47%;
+  --accent: 217 91% 60%; /* #3b82f6 */
+  --accent-soft: 215 90% 92%;
+  --success: 156 72% 46%;
+  --warning: 38 92% 56%;
+  --danger: 347 89% 55%;
+  --info: 199 88% 48%;
+
+  --background: var(--surface-2);
+  --foreground: var(--text-primary);
+  --card: var(--surface-1);
+  --card-foreground: var(--text-primary);
+  --popover: var(--surface-1);
+  --popover-foreground: var(--text-primary);
+  --primary: var(--accent);
+  --primary-foreground: 0 0% 100%;
+  --secondary: var(--surface-3);
+  --secondary-foreground: var(--text-primary);
+  --muted: var(--surface-3);
+  --muted-foreground: var(--text-muted);
+  --accent-foreground: var(--text-primary);
+  --destructive: var(--danger);
+  --destructive-foreground: 0 0% 100%;
+  --border: var(--border-subtle);
+  --input: var(--border-subtle);
+  --ring: var(--accent);
+  --radius: 1rem;
+  --sidebar: 228 28% 22%;
+  --sidebar-foreground: 0 0% 100%;
+  --sidebar-primary: var(--accent);
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 226 24% 30%;
+  --sidebar-accent-foreground: 0 0% 100%;
+  --sidebar-border: 227 24% 26%;
+  --sidebar-ring: var(--accent);
+}
+
+[data-theme="dark"] {
+  --surface-1: 240 4% 7%; /* #111113 */
+  --surface-2: 240 4% 11%; /* #1a1a1c */
+  --surface-3: 240 4% 15%; /* #252528 */
+  --border-subtle: 240 5% 35%; /* neutral-700 */
+  --text-primary: 210 40% 96%;
+  --text-muted: 213 16% 68%;
+  --accent: 217 91% 60%;
+  --accent-soft: 217 100% 17%;
+  --success: 156 72% 46%;
+  --warning: 38 92% 56%;
+  --danger: 347 89% 55%;
+  --info: 199 88% 58%;
+
+  --background: var(--surface-2);
+  --foreground: var(--text-primary);
+  --card: var(--surface-1);
+  --card-foreground: var(--text-primary);
+  --popover: var(--surface-1);
+  --popover-foreground: var(--text-primary);
+  --primary: var(--accent);
+  --primary-foreground: 0 0% 100%;
+  --secondary: var(--surface-3);
+  --secondary-foreground: var(--text-primary);
+  --muted: var(--surface-3);
+  --muted-foreground: var(--text-muted);
+  --accent-foreground: var(--text-primary);
+  --destructive: var(--danger);
+  --destructive-foreground: 0 0% 100%;
+  --border: var(--border-subtle);
+  --input: var(--border-subtle);
+  --ring: var(--accent);
+  --sidebar: 231 34% 11%;
+  --sidebar-foreground: 210 40% 98%;
+  --sidebar-primary: var(--accent);
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 231 23% 20%;
+  --sidebar-accent-foreground: 210 40% 98%;
+  --sidebar-border: 231 20% 18%;
+  --sidebar-ring: var(--accent);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: "Inter Variable", sans-serif;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+a {
+  color: #8c45ff;
+  transition: color 150ms ease;
+}
+
+a:hover {
+  color: #fff;
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}

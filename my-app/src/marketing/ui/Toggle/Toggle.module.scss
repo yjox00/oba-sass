@@ -1,0 +1,51 @@
+@reference "../../../app/globals.css";
+
+.root {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: relative;
+  width: 33px;
+  height: 20px;
+  border-radius: 9999px;
+  background-color: #9ca3af;
+  transition: background-color 300ms ease;
+}
+
+.slider::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background-color: #fff;
+  transition: transform 300ms ease;
+}
+
+.input:checked + .slider {
+  background-color: #8c45ff;
+}
+
+.input:checked + .slider::after {
+  transform: translateX(13px);
+}
+
+.label {
+  color: #d1d5db;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
