@@ -50,12 +50,23 @@ export async function generateInvoicePdfBuffer(
     const brandName = (branding?.brand_name || defaultBrand).trim() || defaultBrand;
     const companyAddress = (branding?.company_address || defaultAddress).trim() || defaultAddress;
     const supportEmail = (branding?.support_email || defaultSupport).trim() || defaultSupport;
+
     const scrubPlanLabel = (value?: string | null) => {
       const text = (value || "").trim();
       if (!text) return brandName;
-      return text.replace(/ip[-\s]?tv/gi, brandName);
+      return text
+        .replace(/ip[-\s]?tv/gi, brandName)
+        .replace(/web\s?tv/gi, brandName)
+        .replace(/wordpress/gi, brandName)
+        .replace(/strong\s?8k/gi, brandName)
+        .replace(/store/gi, "workspace");
     };
-    const planDisplayName = scrubPlanLabel(invoice.plan_name || invoice.plan_slug || "");
+    const planDisplayName =
+      scrubPlanLabel(invoice.plan_name) ||
+      scrubPlanLabel(invoice.plan_slug) ||
+      scrubPlanLabel(invoice.plan_id) ||
+      brandName;
+    const planReference = scrubPlanLabel(invoice.plan_slug || invoice.plan_id || "");
 
     const headerHeight = 150;
     doc
@@ -152,8 +163,8 @@ export async function generateInvoicePdfBuffer(
 
     addSection("Subscription summary", [
       ["Plan", planDisplayName],
-      ["Plan reference", invoice.plan_slug || invoice.plan_id || "Not set"],
-      ["Connections", String(invoice.connections || 1)],
+      ["Plan reference", planReference || "Not set"],
+      ["Seats", String(invoice.connections || 1)],
       ["Status", invoice.status || "pending"],
       ["Provisioning", invoice.provisioning_status || "pending"],
     ]);
@@ -188,7 +199,7 @@ export async function generateInvoicePdfBuffer(
       .fontSize(10)
       .fillColor("#475569")
       .text(
-        "A PDF copy of this invoice is attached to your activation email and available anytime inside the client area.",
+        `${brandName} generates invoices from the SaaS billing portal. You can download this copy anytime from your workspace or contact ${supportEmail} for assistance.`,
         {
           align: "left",
         },
