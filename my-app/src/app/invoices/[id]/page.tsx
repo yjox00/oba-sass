@@ -21,6 +21,17 @@ const currencyFormatter = (currency?: string) =>
     currency: (currency || "USD").toUpperCase(),
   });
 
+const scrubPlanLabel = (value?: string | null) => {
+  const text = (value || "").trim();
+  if (!text) return "";
+  return text
+    .replace(/ip[-\s]?tv/gi, "workspace")
+    .replace(/web\s?tv/gi, "workspace")
+    .replace(/wordpress/gi, "workspace")
+    .replace(/strong\s?8k/gi, "workspace")
+    .replace(/store/gi, "workspace");
+};
+
 const statusClasses: Record<string, string> = {
   paid: "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-200",
   pending: "bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-200",
@@ -52,6 +63,14 @@ export default async function InvoicePage({ params }: InvoicePageProps) {
 
   const reference = shortId(invoice._id.toString());
   const amountDisplay = currencyFormatter(invoice.currency).format((invoice.amount || 0) / 100);
+  const planName =
+    scrubPlanLabel(invoice.plan_name) ||
+    scrubPlanLabel(invoice.plan_slug) ||
+    scrubPlanLabel(invoice.plan_id) ||
+    brandName;
+  const planDescriptor =
+    scrubPlanLabel(invoice.plan_slug || invoice.plan_id) ||
+    "Workspace subscription";
   const createdDate = invoice.createdAt ? new Date(invoice.createdAt) : new Date();
   const issuedDate = createdDate.toLocaleDateString(undefined, {
     month: "long",
@@ -68,8 +87,8 @@ export default async function InvoicePage({ params }: InvoicePageProps) {
 
   const lineItems = [
     {
-      title: invoice.plan_name || "Subscription",
-      description: invoice.plan_slug || invoice.plan_id || "Recurring workspace license",
+      title: planName || "Subscription",
+      description: planDescriptor || "Recurring workspace license",
       amount: amountDisplay,
     },
   ];
@@ -189,7 +208,7 @@ export default async function InvoicePage({ params }: InvoicePageProps) {
                 <CardContent className="space-y-1 px-5 py-4 text-sm text-muted-foreground">
                   <p className="text-xs uppercase tracking-[0.45em]">Subscription</p>
                   <p>
-                    Plan: <span className="font-medium text-foreground">{invoice.plan_name}</span>
+                    Plan: <span className="font-medium text-foreground">{planName}</span>
                   </p>
                   {subscription?.expires_at && (
                     <p>
@@ -207,8 +226,8 @@ export default async function InvoicePage({ params }: InvoicePageProps) {
             </div>
 
             <p className="mt-8 text-sm text-muted-foreground">
-              A PDF copy of this invoice is attached to your activation email and available anytime inside the client
-              area.
+              Manage invoices from your {brandName} workspace billing portal or download the PDF included with your
+              onboarding email. Need help? Reach out at {supportEmail}.
             </p>
 
             <div className="mt-8 flex justify-end">
